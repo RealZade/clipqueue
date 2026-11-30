@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — ClipQueue</title>
+<meta name="description" content="How ClipQueue handles data: everything stays on the user's own computer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">Clip<span>Queue</span></a>
+    <nav>
+      <a href="./">Home</a>
+      <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+    </nav>
+  </header>
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 29 November 2026</p>
+
+  <p>ClipQueue is a self-hosted application. It runs on the computer of the person using it, and it has no servers, no accounts hosted by us, and no analytics. This policy explains what the application stores and what it sends where.</p>
+
+  <h2>Information stored on your computer</h2>
+  <p>Everything ClipQueue holds is kept in a folder on the computer it is installed on. That includes:</p>
+  <ul>
+    <li>The video files you add to it.</li>
+    <li>The captions, titles and scheduled times you enter.</li>
+    <li>The display name and account identifier of each social account you connect.</li>
+    <li>The access tokens the platforms issue when you sign in, which let ClipQueue upload on your behalf.</li>
+    <li>The sign-in name and password you set for the application itself, with the password stored as a salted hash rather than as text.</li>
+    <li>Any API keys you choose to add for caption suggestions.</li>
+  </ul>
+  <p>None of this is transmitted to the developer of ClipQueue. There is nowhere for it to be transmitted to.</p>
+
+  <h2>Information sent to the platforms you connect</h2>
+  <p>When a scheduled post is due, ClipQueue sends the video file and the caption, title and visibility you chose to the platform that post is for, using that platform's official API and the access token you granted. It reads back the resulting post identifier and link so it can show them in the queue. It does not read your messages, your followers, or anyone else's content.</p>
+
+  <h2>Caption suggestions</h2>
+  <p>Caption suggestions are optional and off unless you add your own API key for an AI provider. If you add one, ClipQueue sends that provider the clip's file name and the style notes you wrote for the channel. If you also add a transcription key, it extracts the clip's audio and sends that audio for transcription so the suggested captions reflect what is said. No clip audio or text leaves your computer unless you have added those keys. Your use of those providers is governed by their own terms and privacy policies.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No data is sold, rented or shared with advertisers or data brokers.</li>
+    <li>There is no tracking, no analytics, no advertising identifiers and no cookies beyond a single sign-in cookie for the application's own local interface.</li>
+    <li>No personal information is collected from anyone other than the operator of the installation and the accounts they connect.</li>
+  </ul>
+
+  <h2>How long data is kept</h2>
+  <p>Data stays on your computer until you remove it. Deleting a clip in ClipQueue deletes the video file from the data folder. Disconnecting an account deletes the stored token for that account. Deleting the application's data folder removes everything.</p>
+
+  <h2>Withdrawing access</h2>
+  <p>You can disconnect any account inside ClipQueue, which deletes the stored token. You can also revoke ClipQueue's access from the platform's own settings:</p>
+  <ul>
+    <li>TikTok: Settings and privacy, then Security and permissions, then Manage app permissions.</li>
+    <li>YouTube and Google: the Third-party apps and services page of your Google Account.</li>
+    <li>Instagram and Facebook: Settings, then Business integrations.</li>
+    <li>X: Settings and privacy, then Security and account access, then Apps and sessions.</li>
+  </ul>
+  <p>Revoking access stops any further uploads. Posts already published remain on the account until you delete them there.</p>
+
+  <h2>Security</h2>
+  <p>ClipQueue listens only on the computer it runs on and on the local network, and it is not intended to be exposed to the public internet. Tokens and any API keys are stored in a plain file in the data folder, so that folder should be treated like a password store: keep it on a machine only you use, and do not share or back it up to somewhere public.</p>
+
+  <h2>Children</h2>
+  <p>ClipQueue is not directed at children and is not intended for use by anyone under the minimum age required by the platforms it connects to.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If the application changes in a way that affects this policy, this page will be updated and the date at the top changed.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy can be sent to <a href="mailto:YOUR-EMAIL-HERE">YOUR-EMAIL-HERE</a>.</p>
+
+  <footer>
+    <p><a href="./">Home</a> &middot; <a href="./terms.html">Terms of Service</a></p>
+  </footer>
+</div>
+</body>
+</html>
