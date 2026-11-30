@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connecting to ClipQueue…</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">Clip<span>Queue</span></a>
+  </header>
+  <h1 id="head">Connecting…</h1>
+  <p class="lead" id="msg">Handing your Instagram authorization back to ClipQueue on your computer.</p>
+  <p id="manual" style="display:none">
+    If nothing happens, make sure ClipQueue is running, then
+    <a id="link" href="#">click here to finish connecting</a>.
+  </p>
+  <div class="card">
+    <h3>Why this page exists</h3>
+    <p>Meta only allows https addresses as login callbacks, and ClipQueue runs on your own computer at a local address. This page takes the authorization result and passes it straight back to it. Nothing is stored here — this is a static page with no server behind it.</p>
+  </div>
+  <footer>
+    <p><a href="./">Home</a> &middot; <a href="./privacy.html">Privacy Policy</a> &middot; <a href="./terms.html">Terms of Service</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Instagram appends "#_" to the redirect; strip it before reading the query.
+  var q = new URLSearchParams(window.location.search);
+  var port = q.get('port') || '4455';
+  if (!/^\d{2,5}$/.test(port)) port = '4455';
+
+  var head = document.getElementById('head');
+  var msg = document.getElementById('msg');
+
+  if (q.get('error')) {
+    head.textContent = 'Login was cancelled';
+    msg.textContent = q.get('error_description') || q.get('error');
+    return;
+  }
+
+  var code = q.get('code');
+  var state = q.get('state');
+  if (!code) {
+    head.textContent = 'Nothing to hand over';
+    msg.textContent = 'This page is only used during the Instagram connection step. Open it from ClipQueue rather than directly.';
+    return;
+  }
+
+  var target = 'http://localhost:' + port + '/oauth/instagram/callback?'
+    + 'code=' + encodeURIComponent(code.replace(/#_$/, ''))
+    + (state ? '&state=' + encodeURIComponent(state) : '');
+
+  var link = document.getElementById('link');
+  link.href = target;
+  document.getElementById('manual').style.display = '';
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
